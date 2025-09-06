@@ -66,7 +66,7 @@ export const ModalColor = ({ isOpen, onClose, color }: ModalColorProps) => {
 
         <div className="mb-4">
           <div
-            className="w-full h-32 rounded-lg shadow-inner border-2"
+            className="w-full h-32 rounded-lg shadow-inner border-2 shadow-md"
             style={{ 
               backgroundColor: color.hex,
               borderColor: `color-mix(in srgb, ${color.hex} 70%, white)`,
