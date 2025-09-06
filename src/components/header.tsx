@@ -15,6 +15,10 @@ export const Header = () => {
           }
         }
         
+        .animated-icon {
+          animation: slideDown 0.8s ease-out;
+        }
+        
         .animated-text {
           background: linear-gradient(
             90deg,
@@ -44,6 +48,14 @@ export const Header = () => {
           }
         }
       `}</style>
+      
+      <div className="text-center mb-6">
+        <img 
+          src="/icon.png" 
+          alt="Color Search Icon" 
+          className="w-24 h-24 mx-auto mb-4 animated-icon"
+        />
+      </div>
       
       <h1 className="text-7xl font-bold text-center text-white mb-10 animated-text">
         Color Search
