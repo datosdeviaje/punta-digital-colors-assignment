@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from 'react';
-import { XCircleIcon } from '@heroicons/react/24/solid';
+import { useState, useEffect } from 'react';
+import { XCircleIcon, StarIcon, Battery100Icon, DocumentIcon } from '@heroicons/react/24/solid';
 import { ColorData } from '../types/color';
 import { ColorCodeDisplay } from './colorCodeDisplay';
 
@@ -24,10 +24,35 @@ export const ModalColor = ({ isOpen, onClose, color }: ModalColorProps) => {
     }
   };
 
+  useEffect(() => {
+    const handleEscKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener('keydown', handleEscKey);
+    }
+
+    return () => {
+      document.removeEventListener('keydown', handleEscKey);
+    };
+  }, [isOpen, onClose]);
+
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   if (!isOpen || !color) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div 
+      className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50"
+      onClick={handleBackdropClick}
+    >
       <div className="bg-white rounded-lg p-6 w-96 max-w-md mx-4">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-semibold text-gray-800">{color.name}</h2>
@@ -50,6 +75,23 @@ export const ModalColor = ({ isOpen, onClose, color }: ModalColorProps) => {
           ></div>
         </div>
 
+        <p className='font-semibold'>Example:</p>
+        <div className="grid grid-flow-col justify-items-center mb-4">
+          <StarIcon 
+            className="w-12 h-12 drop-shadow-md" 
+            style={{ color: color.hex }}
+          />
+          <Battery100Icon 
+            className="w-12 h-12 drop-shadow-md" 
+            style={{ color: color.hex }}
+          />
+          <DocumentIcon 
+            className="w-12 h-12 drop-shadow-md" 
+            style={{ color: color.hex }}
+          />
+        </div>
+
+        <p className='font-semibold mb-2'>Color Codes:</p>
         <div className="grid grid-cols-2 gap-4 items-stretch">
           <ColorCodeDisplay 
             label="HEX" 
