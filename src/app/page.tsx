@@ -1,5 +1,5 @@
 'use client';
-import { SearchBar, CardColor, ModalColor } from '../components';
+import { SearchBar, CardColor, ModalColor, Header } from '../components';
 import { useColorFilter, useColorModal } from '../hooks';
 
 export default function Home() {
@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <div className="flex justify-center items-center min-h-[100vh] bg-gray-50 py-[100px]">
       <div className="w-[70%]">
-        <h1 className="text-7xl text-gray-600 font-bold text-center mb-10">Color Search</h1>
+        <Header />
 
         {/* SEARCH BAR CODE */}
         <SearchBar value={searchTerm} onChange={setSearchTerm} />
