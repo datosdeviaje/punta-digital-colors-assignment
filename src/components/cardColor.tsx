@@ -18,10 +18,7 @@ export const CardColor = ({ name, hex, rgb, onClick = () => {} }: CardColorProps
       style={{ backgroundColor: hex }}
       onClick={handleClick}
     >
-      <InformationCircleIcon className="w-8 h-8 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
-      {/* <p className="text-sm font-semibold text-white drop-shadow-md">{name}</p>
-      <p className="text-xs text-white drop-shadow-md">{hex}</p>
-      <p className="text-xs text-white drop-shadow-md">{rgb}</p> */}
+      <InformationCircleIcon className="w-8 h-8 text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
     </div>
   );
 }
