@@ -45,13 +45,15 @@ export const metadata: Metadata = {
     description:
       "Discover and search through beautiful color palettes. A comprehensive color exploration tool for designers and developers.",
   },
-  viewport: "width=device-width, initial-scale=1",
-  themeColor: "#000000",
-  manifest: "/manifest.json",
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
